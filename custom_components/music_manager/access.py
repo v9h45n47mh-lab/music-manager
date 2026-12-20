@@ -49,10 +49,16 @@ async def checked_account(mass, account):
     user = await mass.auth.get_user(account["ma_user_id"])
     if not is_supported_user(user):
         raise AccessError("account_disabled", "Der zugeordnete Music-Assistant-Benutzer muss aktiv sein und die Rolle Benutzer oder Administrator haben.")
-    # MA applies this source filter to administrator and regular user requests.
-    # Keep it exact for both roles; never infer an account from an empty filter.
-    if set(value(user, "provider_filter", []) or []) != {account["provider_id"]}:
-        raise AccessError("account_filter", "Beschränke diesen Benutzer in Music Assistant unter Musikquellen auf genau sein zugeordnetes Apple-Music-Konto.")
+    # MA derives accessible sources from ownership/sharing in newer versions.
+    # Shared radio/local sources do not change the personal Apple Music account.
+    # Require exactly the selected Apple source, including for administrators.
+    sources = set(value(user, "provider_filter", []) or [])
+    apple_ids = {value(p, "instance_id") for p in mass.providers
+                 if value(p, "domain") == "apple_music"}
+    apple_sources = {source for source in sources if source in apple_ids
+                     or isinstance(source, str) and source.startswith("apple_music--")}
+    if apple_sources != {account["provider_id"]}:
+        raise AccessError("account_filter", "Für den MA-Benutzer muss genau das zugeordnete Apple-Music-Konto freigegeben sein. Andere Musikquellen wie Radio sind erlaubt. Prüfe in Music Assistant die Zugriffsfreigaben der Apple-Music-Quellen.")
     provider = next((p for p in mass.providers if value(p, "instance_id") == account["provider_id"]), None)
     if not provider or value(provider, "domain") != "apple_music" or not value(provider, "available", False):
         raise AccessError("provider_unavailable", "Das zugeordnete Apple-Music-Konto ist nicht verfügbar. Bitte die Anmeldung in Music Assistant prüfen.")

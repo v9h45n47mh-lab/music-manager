@@ -36,7 +36,7 @@
       },
       "add": {
         "title": "Persönliches Apple-Music-Konto zuordnen",
-        "description": "1 HA-Benutzer = 1 MA-Benutzer = 1 Apple-Music-Anmeldung. Wähle dein vorhandenes aktives MA-Konto mit der Rolle Benutzer oder Administrator. Unter Music Assistant → Einstellungen → Benutzerverwaltung → dein Benutzer → Musikquellen muss genau die zugehörige Apple-Music-Anmeldung ausgewählt sein. Deine Admin-Rolle bleibt erhalten. Wähle danach die drei zusammengehörigen Einträge.",
+        "description": "1 HA-Benutzer = 1 MA-Benutzer = 1 Apple-Music-Anmeldung. Wähle dein vorhandenes aktives MA-Konto mit der Rolle Benutzer oder Administrator. Gib diesem Benutzer in Music Assistant genau seine Apple-Music-Quelle frei. Andere Musikquellen wie Radio sind zusätzlich erlaubt. In neueren MA-Versionen erfolgt die Freigabe über Einstellungen → Musik → Quelle → Zugriff, in älteren Versionen über die Musikquellen-Auswahl beim Benutzer. Wähle danach die drei zusammengehörigen Einträge.",
         "data": {
           "ha_user_id": "Home-Assistant-Benutzer",
           "ma_user_id": "Music-Assistant-Benutzer",
@@ -115,7 +115,7 @@
     "error": {
       "invalid_account": "Bitte gültige Einträge aus den Listen auswählen.",
       "duplicate_account": "Dieses MA-Benutzerkonto oder Apple-Music-Konto ist bereits einem anderen HA-Benutzer zugeordnet.",
-      "account_filter": "Wähle in Music Assistant unter Einstellungen → Benutzerverwaltung → dein Benutzer → Musikquellen genau das zugeordnete Apple-Music-Konto aus. Dies gilt auch für Administratoren; die Rolle muss nicht geändert werden.",
+      "account_filter": "Für den MA-Benutzer muss das gewählte Apple-Music-Konto freigegeben sein. Weitere Apple-Music-Konten dürfen ihm nicht freigegeben sein; andere Musikquellen sind erlaubt. Prüfe in Music Assistant unter Einstellungen → Musik bei den Apple-Music-Quellen die Zugriffsfreigaben.",
       "cannot_connect": "Music Assistant ist nicht bereit oder die Verbindung darf keine Benutzer lesen.",
       "account_disabled": "Das MA-Konto muss aktiv sein und die Rolle Benutzer oder Administrator haben. Lade die Auswahl neu und prüfe das Konto in Music Assistant.",
       "provider_unavailable": "Das gewählte Apple-Music-Konto ist nicht mehr verfügbar. Prüfe die Anmeldung in Music Assistant und lade die Auswahl neu.",

@@ -36,7 +36,7 @@
       },
       "add": {
         "title": "Assign personal Apple Music account",
-        "description": "1 HA user = 1 MA user = 1 Apple Music provider instance. Select your existing active MA user or administrator account. In Music Assistant → Settings → User management → your user → Music sources, select exactly the assigned Apple Music instance. Your administrator role is preserved. Then select the three matching entries.",
+        "description": "1 HA user = 1 MA user = 1 Apple Music account. Select your existing active MA user or administrator. Grant this user access to exactly their Apple Music source. Other music sources such as radio are also allowed. In newer MA versions use Settings → Music → source → Access; older versions use the user’s music source filter. Then select the three matching entries.",
         "data": {
           "ha_user_id": "Home Assistant user",
           "ma_user_id": "Music Assistant user",
@@ -115,7 +115,7 @@
     "error": {
       "invalid_account": "Select valid entries from the lists.",
       "duplicate_account": "This MA user or Apple Music instance is already assigned to another HA user.",
-      "account_filter": "In Music Assistant → Settings → User management → your user → Music sources, select exactly the assigned Apple Music source. This also applies to administrators; keep the existing role.",
+      "account_filter": "The MA user must have access to the selected Apple Music account and no other Apple Music account. Other music sources are allowed. Check the Apple Music sources’ access settings under Music Assistant → Settings → Music.",
       "cannot_connect": "Music Assistant is unavailable or this connection cannot read users.",
       "account_disabled": "The MA account must be active with the user or administrator role. Reload the selection and check the account in Music Assistant.",
       "provider_unavailable": "The selected Apple Music account is no longer available. Check its login in Music Assistant and reload the selection.",

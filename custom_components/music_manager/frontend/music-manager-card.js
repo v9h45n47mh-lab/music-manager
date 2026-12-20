@@ -1,4 +1,4 @@
-/* Music Manager 2.4.0 | MIT | HA UI Kit 1.7.0 bundled locally, unchanged | See LICENSES.txt */
+/* Music Manager 2.4.1 | MIT | HA UI Kit 1.7.0 bundled locally, unchanged | See LICENSES.txt */
 const MusicManagerUI = (() => {
 /* HA UI Kit 1.7.0 | MIT | Source priority: Shutter, Light, Essensplaner, Haushalt, Spuelmaschine, Access */
 const UI_VERSION = "1.7.0";
@@ -676,7 +676,7 @@ return {UI_VERSION,UI_CSS,ICON_NAMES,icon,MUSIC_PLAYER_CSS,bindOrdering,escapeHt
 // Home Assistant's MediaPlayerEntityFeature flags, verified against core 2026.11.1.
 export const FEATURES = Object.freeze({pause:1,seek:2,volume:4,mute:8,previous:16,next:32,playMedia:512,stop:4096,play:16384,shuffle:32768});
 export const RADIO_ROOT = 'media-source://radio_browser';
-export const MUSIC_VERSION = '2.4.0';
+export const MUSIC_VERSION = '2.4.1';
 export const CONTROL_DEFAULTS = Object.freeze({play_pause:true,previous:true,next:true,shuffle:true,volume:true});
 
 export function normalizeConfig(config) {
@@ -2352,7 +2352,7 @@ class MusicManagerPanel extends HTMLElement {
   _text(part,key,fallback) { return this._hass?.localize?.(`component.music_manager.options.${part}.${key}`)||fallback; }
   _flowError(step) {
     const code=step.reason||step.errors?.base;
-    return this._text(step.reason?'abort':'error',code,({duplicate_alarm:'Diese Weckerkennung ist bereits vergeben. Wähle für den neuen Wecker eine andere Kennung. Bestehende Wecker kannst du über das Stiftsymbol bearbeiten.',invalid_alarm:'Weckerkennung, Benutzer, Apple-Music-Zuordnung und Boxfreigaben prüfen.',invalid_account:'Bitte gültige Konten aus den Listen wählen.',duplicate_account:'Dieses Konto ist bereits einem anderen Benutzer zugeordnet.',account_filter:'Im MA-Benutzer muss genau die zugehörige Apple-Music-Quelle freigegeben sein.',no_accounts:'Ordne zuerst ein persönliches Apple-Music-Konto zu.',cannot_connect:'Music Assistant ist nicht erreichbar oder darf keine Benutzer lesen.'})[code]||'Die Einstellung konnte nicht übernommen werden. Bitte Verbindung und Auswahl prüfen.');
+    return this._text(step.reason?'abort':'error',code,({duplicate_alarm:'Diese Weckerkennung ist bereits vergeben. Wähle für den neuen Wecker eine andere Kennung. Bestehende Wecker kannst du über das Stiftsymbol bearbeiten.',invalid_alarm:'Weckerkennung, Benutzer, Apple-Music-Zuordnung und Boxfreigaben prüfen.',invalid_account:'Bitte gültige Konten aus den Listen wählen.',duplicate_account:'Dieses Konto ist bereits einem anderen Benutzer zugeordnet.',account_filter:"Für den MA-Benutzer muss das gewählte Apple-Music-Konto freigegeben sein. Weitere Apple-Music-Konten dürfen ihm nicht freigegeben sein; andere Musikquellen sind erlaubt. Prüfe in Music Assistant unter Einstellungen → Musik bei den Apple-Music-Quellen die Zugriffsfreigaben.",no_accounts:'Ordne zuerst ein persönliches Apple-Music-Konto zu.',cannot_connect:'Music Assistant ist nicht erreichbar oder darf keine Benutzer lesen.'})[code]||'Die Einstellung konnte nicht übernommen werden. Bitte Verbindung und Auswahl prüfen.');
   }
   _deleteFlow(flow) { if(flow?.id)flow.hass.callApi('DELETE',`config/config_entries/options/flow/${encodeURIComponent(flow.id)}`).catch(()=>{}); }
   _cancelEditor() {

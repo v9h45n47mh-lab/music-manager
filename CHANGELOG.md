@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.4.1
+
+Zusätzliche Radio- und lokale Musikquellen blockieren die persönliche Apple-Music-Zuordnung nicht mehr. Die Prüfung umfasst die Apple-Music-Quellen und lehnt fehlende, fremde oder mehrere Apple-Music-Konten weiterhin ab. Einrichtung und Fehlermeldungen berücksichtigen die Quellenfreigabe über Besitzer/Zugriff in neueren Music-Assistant-Versionen.
+
 ## 2.4.0
 
 Manuell sortierbare Einträge werden am gemeinsamen Sortiergriff gedrückt gehalten und an die gewünschte Position gezogen. Die bisherigen Auf-/Ab-Pfeile entfallen. Maus, Touch und Tastatur am Griff werden unterstützt; Escape bricht den Vorgang ab. HA UI Kit 1.7.0 liefert Griff, Rückmeldung und Interaktion gemeinsam. Bestehende Rechte und gespeicherte Daten bleiben erhalten.

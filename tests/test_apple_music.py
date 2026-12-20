@@ -193,6 +193,37 @@ class AccountTests(IsolatedAsyncioTestCase):
                         await access.checked_account(mass, account())
                     self.assertEqual(err.exception.code, 'account_filter')
 
+    async def test_shared_non_apple_sources_do_not_block_the_personal_account_or_mutate_ma_user(self):
+        mass = mass_client()
+        mass.providers.extend([
+            NS(instance_id='radio_browser--shared', domain='radio_browser', available=True),
+            NS(instance_id='filesystem_local--shared', domain='filesystem_local', available=True),
+        ])
+        for role in ('user', 'admin'):
+            for sources in (['apple_music--a', 'radio_browser--shared'],
+                            ['filesystem_local--shared', 'apple_music--a', 'radio_browser--shared']):
+                with self.subTest(role=role, sources=sources):
+                    user = NS(enabled=True, role=role, provider_filter=list(sources))
+                    mass.auth.get_user.return_value = user
+                    checked, provider = await access.checked_account(mass, account())
+                    self.assertIs(checked, user)
+                    self.assertEqual(provider.instance_id, 'apple_music--a')
+                    self.assertEqual(user.provider_filter, sources)
+                    self.assertEqual(user.role, role)
+
+    async def test_other_sources_never_substitute_for_or_hide_a_second_apple_account(self):
+        mass = mass_client()
+        # Also recognize an Apple instance not currently in the provider cache.
+        for role in ('user', 'admin'):
+            for sources in (['radio_browser--shared'], ['apple_music--b', 'radio_browser--shared'],
+                            ['apple_music--a', 'apple_music--b', 'radio_browser--shared'],
+                            ['apple_music--a', 'apple_music--removed', 'filesystem_local--shared']):
+                with self.subTest(role=role, sources=sources):
+                    mass.auth.get_user.return_value = NS(enabled=True, role=role, provider_filter=sources)
+                    with self.assertRaises(access.AccessError) as err:
+                        await access.checked_account(mass, account())
+                    self.assertEqual(err.exception.code, 'account_filter')
+
     async def test_search_always_impersonates_restricted_user_and_removes_other_provider_results(self):
         mass = mass_client()
         mass.music.search.return_value = NS(tracks=[item(), item('apple_music--b')], albums=[], playlists=[])
