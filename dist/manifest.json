@@ -1,8 +1,8 @@
 {
-  "version": "2.4.0",
+  "version": "2.4.1",
   "ui_version": "1.7.0",
   "files": {
-    "music-manager-card.js": "47cb7b889f8f52ab76accde9080d5eb6425cd95f8b7720a6d7cfc7463702ff46",
+    "music-manager-card.js": "9994334f61abca549f4ace3f9acf0cbeb4283891a305cd3fe1022ceba7fb4ddf",
     "LICENSES.txt": "129c67df39dccb04e1ce8450c3cb382793941e3c353557e9489240af5bbaa047"
   }
 }
